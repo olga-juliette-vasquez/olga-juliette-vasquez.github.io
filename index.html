@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Olga Vásquez · Ingeniera en Sistemas</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+        }
+        body {
+            background-color: #f0f5f9;
+            color: #1e2b37;
+            line-height: 1.6;
+        }
+        /* Encabezado personal */
+        .hero {
+            background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+            color: white;
+            padding: 3rem 2rem;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }
+        .hero h1 {
+            font-size: 2.8rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            margin-bottom: 0.5rem;
+        }
+        .hero h2 {
+            font-size: 1.8rem;
+            font-weight: 300;
+            margin-bottom: 1.5rem;
+            color: #b3e0f5;
+        }
+        .hero .contacto {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 2rem;
+            font-size: 1.2rem;
+            background: rgba(255,255,255,0.1);
+            padding: 1.2rem;
+            border-radius: 50px;
+            max-width: 800px;
+            margin: 1.5rem auto 0;
+        }
+        .hero .contacto span {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .hero .contacto i {
+            font-style: normal;
+            font-weight: 600;
+            color: #ffd966;
+        }
+        main {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem 2rem 0;
+        }
+        /* Sección de servicios */
+        .servicios {
+            text-align: center;
+            margin: 3rem 0;
+        }
+        .servicios h3 {
+            font-size: 2.2rem;
+            margin-bottom: 1rem;
+            color: #1e3c4f;
+            position: relative;
+            display: inline-block;
+        }
+        .servicios h3::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: #2c5364;
+            margin: 10px auto 0;
+            border-radius: 2px;
+        }
+        .servicios p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 2rem;
+            color: #2c3e50;
+        }
+        /* Galería */
+        .galeria {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 25px;
+            margin: 2rem 0 3rem;
+        }
+        .galeria-item {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .galeria-item:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+        }
+        .galeria-item img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            display: block;
+        }
+        .galeria-item .caption {
+            padding: 15px;
+            text-align: center;
+            font-weight: 600;
+            color: #1e3c4f;
+            background: #f9fcff;
+        }
+        /* Footer con formulario */
+        footer {
+            background: #1e2b37;
+            color: #e0e0e0;
+            padding: 3rem 1.5rem;
+            margin-top: 4rem;
+        }
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: #ffffff;
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+            color: #1e2b37;
+        }
+        .container h2 {
+            text-align: center;
+            font-size: 2rem;
+            color: #1e3c4f;
+            margin-bottom: 1.5rem;
+            font-weight: 600;
+        }
+        label {
+            display: block;
+            margin-top: 1rem;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+        input, textarea {
+            width: 100%;
+            padding: 12px 15px;
+            margin-top: 5px;
+            border: 2px solid #dde7f0;
+            border-radius: 12px;
+            font-size: 1rem;
+            transition: border 0.3s;
+        }
+        input:focus, textarea:focus {
+            border-color: #2c5364;
+            outline: none;
+        }
+        button {
+            margin-top: 25px;
+            width: 100%;
+            padding: 14px;
+            background: #2c5364;
+            color: white;
+            font-size: 1.2rem;
+            font-weight: bold;
+            border: none;
+            border-radius: 40px;
+            cursor: pointer;
+            transition: background 0.3s, transform 0.1s;
+        }
+        button:hover {
+            background: #1e3c4f;
+            transform: scale(1.02);
+        }
+        /* Teléfono y dirección en footer pequeño */
+        .info-adicional {
+            text-align: center;
+            margin-top: 2rem;
+            color: #b0c4d9;
+            font-size: 1rem;
+        }
+        .info-adicional a {
+            color: #ffd966;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        .info-adicional a:hover {
+            text-decoration: underline;
+        }
+        /* Responsive */
+        @media (max-width: 600px) {
+            .hero h1 { font-size: 2rem; }
+            .hero h2 { font-size: 1.4rem; }
+            .hero .contacto { flex-direction: column; gap: 0.8rem; border-radius: 20px; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Sección superior con datos personales -->
+    <div class="hero">
+        <h1>Olga Juliette Vásquez Ramos</h1>
+        <h2>Ingeniera en Sistemas · Especialista en Infraestructura TI</h2>
+        <div class="contacto">
+            <span><i>📍</i> Barrio Ernesto Navarrete, Central de bomberos 2 cuadras al norte, Jinotepe, Carazo</span>
+            <span><i>📞</i> 8523 3838</span>
+        </div>
+    </div>
+
+    <main>
+        <!-- Presentación del negocio -->
+        <section class="servicios">
+            <h3>Servicios informáticos profesionales</h3>
+            <p>Ofrezco soluciones integrales para tu negocio: creación de sistemas a medida, mantenimiento de equipos, redes y consultoría TI. Más de 8 años de experiencia respaldan mi trabajo.</p>
+        </section>
+
+        <!-- Galería de imágenes (negocio de sistemas) -->
+        <div class="galeria">
+            <div class="galeria-item">
+                <img src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?w=400&h=300&fit=crop" alt="Desarrollo de software en equipo">
+                <div class="caption">Desarrollo de software a medida</div>
+            </div>
+            <div class="galeria-item">
+                <img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=400&h=300&fit=crop" alt="Servidores y mantenimiento">
+                <div class="caption">Mantenimiento de servidores</div>
+            </div>
+            <div class="galeria-item">
+                <img src="https://images.unsplash.com/photo-1581091226033-d5c48150dbaa?w=400&h=300&fit=crop" alt="Reparación de computadoras">
+                <div class="caption">Reparación y optimización de equipos</div>
+            </div>
+            <div class="galeria-item">
+                <img src="https://images.unsplash.com/photo-1573164713988-9665f9159834?w=400&h=300&fit=crop" alt="Redes y conectividad">
+                <div class="caption">Redes y conectividad segura</div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Pie de página con formulario de contacto y datos adicionales -->
+    <footer>
+        <div class="container">
+            <h2>📩 Contáctame</h2>
+            <form id="contacto-form">
+                <label for="nombre">Nombre completo</label>
+                <input type="text" id="nombre" name="nombre" placeholder="Tu nombre" required>
+
+                <label for="email">Correo electrónico</label>
+                <input type="email" id="email" name="email" placeholder="tucorreo@ejemplo.com" required>
+
+                <label for="mensaje">Mensaje</label>
+                <textarea id="mensaje" name="mensaje" rows="4" placeholder="¿En qué puedo ayudarte?" required></textarea>
+
+                <button type="submit">Enviar mensaje</button>
+            </form>
+            <!-- Información de contacto repetida para el footer -->
+            <div class="info-adicional">
+                <p>📍 Barrio Ernesto Navarrete, Jinotepe (frente a bomberos) · 📞 <a href="tel:+50585233838">8523 3838</a></p>
+                <p>🌐 Horario: Lun-Vie 9am a 6pm · Sábados cita previa</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Script para alerta de envío y reset del formulario -->
+    <script>
+        const form = document.getElementById('contacto-form');
+        form.addEventListener('submit', function(event) {
+            event.preventDefault();               // Evita recargar la página
+            alert('✅ ¡Gracias por tu mensaje! Olga te responderá a la brevedad.');
+            form.reset();                          // Limpia los campos
+        });
+    </script>
+</body>
+</html>
+```
